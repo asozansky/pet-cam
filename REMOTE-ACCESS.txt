@@ -1,0 +1,35 @@
+PETCAM - WATCH FROM YOUR PHONE
+
+One-time setup:
+1. Install Tailscale on your Windows PC and phone:
+   https://tailscale.com/download
+2. Sign into the same Tailscale account on both. Keep Tailscale connected.
+3. Open PowerShell on the PC and run:
+
+   & "C:\Program Files\Tailscale\tailscale.exe" serve --bg --https=8766 http://127.0.0.1:8765
+
+   If it asks you to enable HTTPS, open the link it prints, enable it,
+   and run the command again. This uses port 8766 to avoid replacing a
+   normal website on port 443. If you already use 8766, choose another port.
+4. Copy the https://...ts.net:8766 address it prints to your phone's browser.
+5. Enter the access code shown in the PetCam desktop window.
+6. Choose a room from the Room dropdown.
+7. Test with your phone's Wi-Fi OFF and Tailscale ON before leaving home.
+
+Each time:
+- Launch PetCam and click Start all cameras.
+- Keep the PC on and Tailscale connected. PetCam prevents automatic Windows
+  sleep during capture, but not manual sleep, lid closing, restart, or power loss.
+- Access codes change when PetCam restarts. Reset access signs out every viewer.
+- The remote route persists, but closing PetCam stops the camera/server.
+
+Disable the remote route:
+   & "C:\Program Files\Tailscale\tailscale.exe" serve --https=8766 off
+
+No router port forwarding or public camera URL is needed. Use Tailscale Serve,
+not Funnel. Access is restricted by your Tailscale network and PetCam's code.
+The app listens only on this PC (127.0.0.1). A LAN IP alone will not work.
+The app itself sends no video to a cloud storage service. Tailscale transports
+remote traffic encrypted; some connections may pass through its encrypted relay.
+
+Official instructions: https://tailscale.com/docs/reference/tailscale-cli/serve
